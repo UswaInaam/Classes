@@ -5,7 +5,6 @@ if ($connection->connect_error) {
     die();
 } else {
     echo "database is connecting";
-    
 }
 
 if ($_SERVER['REQUEST_METHOD'] == "POST") {
@@ -39,6 +38,16 @@ if ($result->num_rows > 0) {
     // var_dump($record);
 
 }
+
+if ($_SERVER['REQUEST_METHOD'] == 'GET') {
+
+    if (isset($_GET['delete'])) {
+        $id = $_GET['delete'];
+        $sql = "delete from record where id=$id";
+        $result = mysqli_query($connection, $sql);
+    }
+}
+
 
 ?>
 <!DOCTYPE html>
@@ -78,6 +87,7 @@ if ($result->num_rows > 0) {
         <th>CNIC</th>
         <th>password</th>
         <th>City</th>
+        <th>Action</th>
         <?php
         if (!empty($record))
             foreach ($record as $data) {
@@ -87,17 +97,20 @@ if ($result->num_rows > 0) {
                 echo "<td>" . $data['CNIC'] . "</td>";
                 echo "<td>" . $data['password'] . "</td>";
                 echo "<td>" . $data['city'] . "</td>";
+                echo "<td>" . "<a href='?delete=" . $data['id'] . "'>delete</a>" . "</td>";
+                // echo "<td>" . "<a href='?delete=". $data['id']."'>delete</a>"."</td>";
                 echo "</tr>";
             }
 
         else {
-            echo "no record is found";
+            echo "<script>'no record is found'</script>";
         }
 
 
 
         ?>
     </table>
+
 
 </body>
 
